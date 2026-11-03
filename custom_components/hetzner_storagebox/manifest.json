@@ -1,0 +1,11 @@
+{
+  "domain": "hetzner_storagebox",
+  "name": "Hetzner Storage Box",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://docs.hetzner.cloud/reference/hetzner#tag/storage-boxes",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}

@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hetzner Storage Boxes",
+        "description": "Maak een API-token aan in de Hetzner Console (project → Security → API tokens, leesrechten volstaan).",
+        "data": {
+          "api_token": "API token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "API-token opnieuw invoeren",
+        "description": "Het opgeslagen Hetzner API-token werd geweigerd.",
+        "data": {
+          "api_token": "API token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ongeldig API-token of onvoldoende rechten.",
+      "cannot_connect": "Kan de Hetzner API niet bereiken.",
+      "no_boxes": "Dit project bevat geen Storage Boxes."
+    },
+    "abort": {
+      "reauth_successful": "Token bijgewerkt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Instellingen",
+        "data": {
+          "threshold": "Waarschuwingsdrempel",
+          "notify": "Melding tonen in HA zodra de drempel bereikt is",
+          "scan_interval": "Update-interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "used": {
+        "name": "Gebruikt"
+      },
+      "used_data": {
+        "name": "Gebruikt door data"
+      },
+      "used_snapshots": {
+        "name": "Gebruikt door snapshots"
+      },
+      "free": {
+        "name": "Vrij"
+      },
+      "capacity": {
+        "name": "Capaciteit"
+      },
+      "usage_percent": {
+        "name": "Bezetting"
+      },
+      "growth_24h": {
+        "name": "Groei (24u)"
+      },
+      "growth_7d": {
+        "name": "Groei per dag (gem. 7d)"
+      },
+      "days_until_full": {
+        "name": "Dagen tot vol"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "active": "Actief",
+          "initializing": "Initialiseren",
+          "locked": "Vergrendeld"
+        }
+      }
+    },
+    "binary_sensor": {
+      "near_full": {
+        "name": "Bijna vol"
+      }
+    }
+  }
+}

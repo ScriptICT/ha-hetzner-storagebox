@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hetzner Storage Boxes",
+        "description": "Create an API token in the Hetzner Console (project → Security → API tokens, read access is enough).",
+        "data": {
+          "api_token": "API token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter API token",
+        "description": "The stored Hetzner API token was rejected.",
+        "data": {
+          "api_token": "API token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid API token or missing permissions.",
+      "cannot_connect": "Could not reach the Hetzner API.",
+      "no_boxes": "This project has no Storage Boxes."
+    },
+    "abort": {
+      "reauth_successful": "Token updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "data": {
+          "threshold": "Warning threshold",
+          "notify": "Show persistent notification when the threshold is reached",
+          "scan_interval": "Update interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "used": {
+        "name": "Used"
+      },
+      "used_data": {
+        "name": "Used by data"
+      },
+      "used_snapshots": {
+        "name": "Used by snapshots"
+      },
+      "free": {
+        "name": "Free"
+      },
+      "capacity": {
+        "name": "Capacity"
+      },
+      "usage_percent": {
+        "name": "Usage"
+      },
+      "growth_24h": {
+        "name": "Growth (24h)"
+      },
+      "growth_7d": {
+        "name": "Daily growth (7d average)"
+      },
+      "days_until_full": {
+        "name": "Days until full"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "active": "Active",
+          "initializing": "Initializing",
+          "locked": "Locked"
+        }
+      }
+    },
+    "binary_sensor": {
+      "near_full": {
+        "name": "Almost full"
+      }
+    }
+  }
+}
