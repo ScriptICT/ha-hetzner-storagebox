@@ -1,11 +1,14 @@
 {
   "domain": "hetzner_storagebox",
   "name": "Hetzner Storage Box",
-  "codeowners": [],
+  "codeowners": [
+    "@LitecoinTim"
+  ],
   "config_flow": true,
-  "documentation": "https://docs.hetzner.cloud/reference/hetzner#tag/storage-boxes",
+  "documentation": "https://github.com/LitecoinTim/ha-hetzner-storagebox",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/LitecoinTim/ha-hetzner-storagebox/issues",
   "requirements": [],
   "version": "0.1.0"
 }

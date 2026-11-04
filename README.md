@@ -43,13 +43,10 @@ actions:
 ## Installatie
 
 1. Maak in de Hetzner Console een API-token (project → Security → API tokens, *Read* volstaat).
-2. Kopieer `custom_components/hetzner_storagebox` naar `/config/custom_components/`.
-   Bijvoorbeeld via de *Terminal & SSH*- of *Samba*-add-on:
-   ```bash
-   git clone ssh://git@gitea.scriptict.nl:7890/tim/ha-hetzner-storagebox.git /tmp/hsb
-   cp -r /tmp/hsb/custom_components/hetzner_storagebox /config/custom_components/
-   ```
-   (HACS ondersteunt alleen GitHub-repo's; `hacs.json` is er voor als je hem ooit naar GitHub zet.)
+2. HACS → ⋮ → *Custom repositories* → `https://github.com/LitecoinTim/ha-hetzner-storagebox`
+   (type *Integration*) → installeer *Hetzner Storage Box*.
+   De GitHub-repo is een push-mirror van
+   [Gitea](https://gitea.scriptict.nl/tim/ha-hetzner-storagebox); wijzigingen gaan via Gitea.
 3. Herstart HA → Instellingen → Apparaten & diensten → Integratie toevoegen → *Hetzner Storage Box*.
 
 Vereist Home Assistant 2025.2 of nieuwer.
