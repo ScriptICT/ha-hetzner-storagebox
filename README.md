@@ -43,7 +43,7 @@ actions:
 ## Installation
 
 1. Create an API token in the Hetzner Console (project → Security → API tokens, *Read* is enough).
-2. HACS → ⋮ → *Custom repositories* → `https://github.com/LitecoinTim/ha-hetzner-storagebox`
+2. HACS → ⋮ → *Custom repositories* → `https://github.com/ScriptICT/ha-hetzner-storagebox`
    (type *Integration*) → install *Hetzner Storage Box*.
    The GitHub repo is a push mirror of
    [Gitea](https://gitea.scriptict.nl/tim/ha-hetzner-storagebox); changes go through Gitea.
