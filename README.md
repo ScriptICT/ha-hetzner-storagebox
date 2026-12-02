@@ -1,55 +1,55 @@
-# Hetzner Storage Box voor Home Assistant
+# Hetzner Storage Box for Home Assistant
 
-Custom integration die je Hetzner Storage Boxes ophaalt via de nieuwe Hetzner API
-(`GET https://api.hetzner.com/v1/storage_boxes`) en per box een apparaat met sensoren aanmaakt.
+Custom integration that fetches your Hetzner Storage Boxes via the new Hetzner API
+(`GET https://api.hetzner.com/v1/storage_boxes`) and creates a device with sensors for each box.
 
-## Entiteiten per box
+## Entities per box
 
-| Entiteit | Toelichting |
+| Entity | Description |
 |---|---|
-| Gebruikt / Gebruikt door data / Gebruikt door snapshots | `stats.size`, `size_data`, `size_snapshots` (in GiB, eenheid aanpasbaar) |
-| Vrij, Capaciteit | capaciteit = `storage_box_type.size` |
-| Bezetting | % van de capaciteit |
-| Groei (24u) | groei in de afgelopen ~24 uur |
-| Groei per dag (gem. 7d) | gemiddelde dagelijkse groei over 7 dagen |
-| Dagen tot vol | vrije ruimte / gem. groei (7d, anders 24u); leeg als de box niet groeit |
+| Used / Used by data / Used by snapshots | `stats.size`, `size_data`, `size_snapshots` (in GiB, unit adjustable) |
+| Free, Capacity | capacity = `storage_box_type.size` |
+| Usage | % of capacity |
+| Growth (24h) | growth over the last ~24 hours |
+| Daily growth (7d average) | average daily growth over 7 days |
+| Days until full | free space / avg. growth (7d, otherwise 24h); empty if the box is not growing |
 | Status | active / initializing / locked |
-| Bijna vol (binary sensor) | `on` zodra bezetting ≥ drempel |
+| Almost full (binary sensor) | `on` once usage ≥ threshold |
 
-De groeisensoren hebben historie nodig: de integratie bewaart elk uur een meetpunt
-(8 dagen, in `.storage/hetzner_storagebox.<entry_id>`). Ze krijgen na 24 uur
-resp. 7 dagen na installatie voor het eerst een waarde.
+The growth sensors need history: the integration stores a data point every hour
+(8 days, in `.storage/hetzner_storagebox.<entry_id>`). They get their first value
+24 hours and 7 days after installation, respectively.
 
-## Meldingen
+## Notifications
 
-* Bij het overschrijden van de drempel (standaard 90%, instelbaar via *Configureren*)
-  maakt de integratie een persistent notification in HA en vuurt ze het event
-  `hetzner_storagebox_threshold_reached` af. Zakt de bezetting weer >1% onder de drempel,
-  dan verdwijnt de melding.
-* Voor een push-melding op je telefoon:
+* When the threshold is exceeded (default 90%, adjustable via *Configure*)
+  the integration creates a persistent notification in HA and fires the event
+  `hetzner_storagebox_threshold_reached`. If usage drops back more than 1% below the threshold,
+  the notification is dismissed.
+* For a push notification on your phone:
 
 ```yaml
-alias: Storage Box bijna vol
+alias: Storage Box almost full
 triggers:
   - trigger: event
     event_type: hetzner_storagebox_threshold_reached
 actions:
-  - action: notify.mobile_app_<jouw_telefoon>
+  - action: notify.mobile_app_<your_phone>
     data:
-      title: "Storage Box {{ trigger.event.data.name }} bijna vol"
-      message: "Bezetting {{ trigger.event.data.usage_percent }}% (drempel {{ trigger.event.data.threshold }}%)"
+      title: "Storage Box {{ trigger.event.data.name }} almost full"
+      message: "Usage {{ trigger.event.data.usage_percent }}% (threshold {{ trigger.event.data.threshold }}%)"
 ```
 
-## Installatie
+## Installation
 
-1. Maak in de Hetzner Console een API-token (project → Security → API tokens, *Read* volstaat).
+1. Create an API token in the Hetzner Console (project → Security → API tokens, *Read* is enough).
 2. HACS → ⋮ → *Custom repositories* → `https://github.com/LitecoinTim/ha-hetzner-storagebox`
-   (type *Integration*) → installeer *Hetzner Storage Box*.
-   De GitHub-repo is een push-mirror van
-   [Gitea](https://gitea.scriptict.nl/tim/ha-hetzner-storagebox); wijzigingen gaan via Gitea.
-3. Herstart HA → Instellingen → Apparaten & diensten → Integratie toevoegen → *Hetzner Storage Box*.
+   (type *Integration*) → install *Hetzner Storage Box*.
+   The GitHub repo is a push mirror of
+   [Gitea](https://gitea.scriptict.nl/tim/ha-hetzner-storagebox); changes go through Gitea.
+3. Restart HA → Settings → Devices & services → Add integration → *Hetzner Storage Box*.
 
-Vereist Home Assistant 2025.2 of nieuwer.
+Requires Home Assistant 2025.2 or newer.
 
 ## Tests
 

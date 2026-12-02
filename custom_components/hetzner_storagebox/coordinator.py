@@ -171,7 +171,7 @@ class StorageBoxCoordinator(DataUpdateCoordinator[dict[int, StorageBox]]):
                     persistent_notification.async_create(
                         self.hass,
                         _notification_message(box, threshold),
-                        title=f"Storage Box {box.name} bijna vol",
+                        title=f"Storage Box {box.name} almost full",
                         notification_id=notification_id,
                     )
             # Small hysteresis so we don't flap around the threshold.
@@ -186,11 +186,11 @@ def _gib(value: float) -> str:
 
 def _notification_message(box: StorageBox, threshold: float) -> str:
     lines = [
-        f"**{box.name}** gebruikt {box.usage_percent:.1f}% "
-        f"({_gib(box.used or 0)} van {_gib(box.capacity or 0)}), "
-        f"drempel is {threshold:.0f}%.",
-        f"Vrij: {_gib(box.free or 0)}.",
+        f"**{box.name}** uses {box.usage_percent:.1f}% "
+        f"({_gib(box.used or 0)} of {_gib(box.capacity or 0)}), "
+        f"threshold is {threshold:.0f}%.",
+        f"Free: {_gib(box.free or 0)}.",
     ]
     if box.days_until_full is not None:
-        lines.append(f"Bij de huidige groei is de box over ~{box.days_until_full:.0f} dagen vol.")
+        lines.append(f"At the current growth rate the box will be full in ~{box.days_until_full:.0f} days.")
     return "\n\n".join(lines)
