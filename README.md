@@ -3,6 +3,9 @@
 Custom integration that fetches your Hetzner Storage Boxes via the new Hetzner API
 (`GET https://api.hetzner.com/v1/storage_boxes`) and creates a device with sensors for each box.
 
+> This is an unofficial integration, not affiliated with or endorsed by Hetzner Online GmbH.
+> "Hetzner" and the Hetzner logo are trademarks of Hetzner Online GmbH.
+
 ## Entities per box
 
 | Entity | Description |
