@@ -1,0 +1,146 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hetzner Storage Boxes",
+        "description": "Erstelle ein API-Token in der Hetzner Console (Projekt → Security → API tokens, Lesezugriff genügt).",
+        "data": {
+          "api_token": "API-Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "API-Token erneut eingeben",
+        "description": "Das gespeicherte Hetzner-API-Token wurde abgelehnt.",
+        "data": {
+          "api_token": "API-Token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ungültiges API-Token oder fehlende Berechtigungen.",
+      "cannot_connect": "Hetzner-API nicht erreichbar.",
+      "no_boxes": "Dieses Projekt enthält keine Storage Boxes."
+    },
+    "abort": {
+      "reauth_successful": "Token aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen",
+        "data": {
+          "threshold": "Warnschwelle",
+          "notify": "Reparaturmeldungen für Alarme erstellen",
+          "scan_interval": "Aktualisierungsintervall",
+          "critical_threshold": "Kritische Schwelle",
+          "days_warning": "Warnen bei weniger als dieser Anzahl Tage bis voll (0 = aus)",
+          "snapshot_threshold": "Warnen, wenn Snapshots mehr als diesen Anteil des belegten Speichers belegen (0 = aus)"
+        }
+      }
+    },
+    "error": {
+      "critical_below_warning": "Die kritische Schwelle muss höher als die Warnschwelle sein."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "used": {
+        "name": "Belegt"
+      },
+      "used_data": {
+        "name": "Belegt durch Daten"
+      },
+      "used_snapshots": {
+        "name": "Belegt durch Snapshots"
+      },
+      "free": {
+        "name": "Frei"
+      },
+      "capacity": {
+        "name": "Kapazität"
+      },
+      "usage_percent": {
+        "name": "Auslastung"
+      },
+      "growth_24h": {
+        "name": "Wachstum (24 Std.)"
+      },
+      "growth_7d": {
+        "name": "Wachstum pro Tag (Ø 7 Tage)"
+      },
+      "days_until_full": {
+        "name": "Tage bis voll"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "active": "Aktiv",
+          "initializing": "Wird initialisiert",
+          "locked": "Gesperrt"
+        }
+      },
+      "snapshot_percent": {
+        "name": "Snapshot-Anteil"
+      },
+      "full_date": {
+        "name": "Voraussichtlich voll am"
+      },
+      "location": {
+        "name": "Standort"
+      }
+    },
+    "binary_sensor": {
+      "near_full": {
+        "name": "Auslastung: Warnung"
+      },
+      "critically_full": {
+        "name": "Auslastung: kritisch"
+      },
+      "fills_soon": {
+        "name": "Prognose: bald voll"
+      },
+      "snapshots_large": {
+        "name": "Snapshot-Anteil hoch"
+      },
+      "access_ssh_enabled": {
+        "name": "SSH"
+      },
+      "access_webdav_enabled": {
+        "name": "WebDAV"
+      },
+      "access_samba_enabled": {
+        "name": "Samba"
+      },
+      "access_zfs_enabled": {
+        "name": "ZFS"
+      },
+      "access_reachable_externally": {
+        "name": "Extern erreichbar"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Aktualisieren"
+      }
+    }
+  },
+  "issues": {
+    "usage_warning": {
+      "title": "{name} ist fast voll",
+      "description": "**{name}** belegt {usage}% (Schwelle {threshold}%). Frei: {free}."
+    },
+    "usage_critical": {
+      "title": "{name} ist kritisch voll",
+      "description": "**{name}** belegt {usage}% (kritische Schwelle {threshold}%). Frei: {free}. Speicher freigeben oder Box upgraden."
+    },
+    "days_until_full": {
+      "title": "{name} ist bald voll",
+      "description": "Beim aktuellen Wachstum ist **{name}** in etwa {days} Tagen voll (Warnung bei {threshold} Tagen). Frei: {free}."
+    },
+    "snapshots_large": {
+      "title": "Snapshots auf {name} belegen viel Platz",
+      "description": "Snapshots belegen {snapshots}% des belegten Speichers auf **{name}** (Schwelle {threshold}%). Alte Snapshots löschen?"
+    }
+  }
+}

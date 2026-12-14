@@ -31,10 +31,16 @@
         "title": "Instellingen",
         "data": {
           "threshold": "Waarschuwingsdrempel",
-          "notify": "Melding tonen in HA zodra de drempel bereikt is",
-          "scan_interval": "Update-interval"
+          "notify": "Reparaties-meldingen aanmaken voor alerts",
+          "scan_interval": "Update-interval",
+          "critical_threshold": "Kritieke drempel",
+          "days_warning": "Waarschuwen bij minder dan dit aantal dagen tot vol (0 = uit)",
+          "snapshot_threshold": "Waarschuwen als snapshots meer dan dit deel van de gebruikte ruimte innemen (0 = uit)"
         }
       }
+    },
+    "error": {
+      "critical_below_warning": "De kritieke drempel moet hoger zijn dan de waarschuwingsdrempel."
     }
   },
   "entity": {
@@ -73,12 +79,68 @@
           "initializing": "Initialiseren",
           "locked": "Vergrendeld"
         }
+      },
+      "snapshot_percent": {
+        "name": "Aandeel snapshots"
+      },
+      "full_date": {
+        "name": "Verwachte volle datum"
+      },
+      "location": {
+        "name": "Locatie"
       }
     },
     "binary_sensor": {
       "near_full": {
-        "name": "Bijna vol"
+        "name": "Gebruik: waarschuwing"
+      },
+      "critically_full": {
+        "name": "Gebruik: kritiek"
+      },
+      "fills_soon": {
+        "name": "Prognose: binnenkort vol"
+      },
+      "snapshots_large": {
+        "name": "Aandeel snapshots hoog"
+      },
+      "access_ssh_enabled": {
+        "name": "SSH"
+      },
+      "access_webdav_enabled": {
+        "name": "WebDAV"
+      },
+      "access_samba_enabled": {
+        "name": "Samba"
+      },
+      "access_zfs_enabled": {
+        "name": "ZFS"
+      },
+      "access_reachable_externally": {
+        "name": "Extern bereikbaar"
       }
+    },
+    "button": {
+      "refresh": {
+        "name": "Verversen"
+      }
+    }
+  },
+  "issues": {
+    "usage_warning": {
+      "title": "{name} is bijna vol",
+      "description": "**{name}** gebruikt {usage}% (drempel {threshold}%). Vrij: {free}."
+    },
+    "usage_critical": {
+      "title": "{name} is kritiek vol",
+      "description": "**{name}** gebruikt {usage}% (kritieke drempel {threshold}%). Vrij: {free}. Maak ruimte vrij of upgrade de box."
+    },
+    "days_until_full": {
+      "title": "{name} is binnenkort vol",
+      "description": "Bij de huidige groei is **{name}** over ongeveer {days} dagen vol (waarschuwing bij {threshold} dagen). Vrij: {free}."
+    },
+    "snapshots_large": {
+      "title": "Snapshots op {name} nemen veel ruimte in",
+      "description": "Snapshots nemen {snapshots}% van de gebruikte ruimte op **{name}** in (drempel {threshold}%). Overweeg oude snapshots te verwijderen."
     }
   }
 }

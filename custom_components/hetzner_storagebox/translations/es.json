@@ -1,0 +1,146 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hetzner Storage Boxes",
+        "description": "Crea un token de API en la consola de Hetzner (proyecto → Security → API tokens, basta con acceso de lectura).",
+        "data": {
+          "api_token": "Token de API"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Introducir de nuevo el token de API",
+        "description": "El token de API de Hetzner guardado fue rechazado.",
+        "data": {
+          "api_token": "Token de API"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Token de API no válido o permisos insuficientes.",
+      "cannot_connect": "No se pudo conectar con la API de Hetzner.",
+      "no_boxes": "Este proyecto no tiene Storage Boxes."
+    },
+    "abort": {
+      "reauth_successful": "Token actualizado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ajustes",
+        "data": {
+          "threshold": "Umbral de advertencia",
+          "critical_threshold": "Umbral crítico",
+          "days_warning": "Avisar con menos de estos días hasta llenarse (0 = desactivado)",
+          "snapshot_threshold": "Avisar si los snapshots ocupan más de esta parte del espacio usado (0 = desactivado)",
+          "notify": "Crear incidencias en Reparaciones para las alertas",
+          "scan_interval": "Intervalo de actualización"
+        }
+      }
+    },
+    "error": {
+      "critical_below_warning": "El umbral crítico debe ser mayor que el umbral de advertencia."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "used": {
+        "name": "Usado"
+      },
+      "used_data": {
+        "name": "Usado por datos"
+      },
+      "used_snapshots": {
+        "name": "Usado por snapshots"
+      },
+      "free": {
+        "name": "Libre"
+      },
+      "capacity": {
+        "name": "Capacidad"
+      },
+      "usage_percent": {
+        "name": "Ocupación"
+      },
+      "growth_24h": {
+        "name": "Crecimiento (24 h)"
+      },
+      "growth_7d": {
+        "name": "Crecimiento diario (media 7 d)"
+      },
+      "days_until_full": {
+        "name": "Días hasta llenarse"
+      },
+      "snapshot_percent": {
+        "name": "Proporción de snapshots"
+      },
+      "full_date": {
+        "name": "Fecha prevista de llenado"
+      },
+      "location": {
+        "name": "Ubicación"
+      },
+      "status": {
+        "name": "Estado",
+        "state": {
+          "active": "Activo",
+          "initializing": "Inicializando",
+          "locked": "Bloqueado"
+        }
+      }
+    },
+    "binary_sensor": {
+      "near_full": {
+        "name": "Ocupación: advertencia"
+      },
+      "critically_full": {
+        "name": "Ocupación: crítica"
+      },
+      "fills_soon": {
+        "name": "Previsión: se llenará pronto"
+      },
+      "snapshots_large": {
+        "name": "Proporción de snapshots alta"
+      },
+      "access_ssh_enabled": {
+        "name": "SSH"
+      },
+      "access_webdav_enabled": {
+        "name": "WebDAV"
+      },
+      "access_samba_enabled": {
+        "name": "Samba"
+      },
+      "access_zfs_enabled": {
+        "name": "ZFS"
+      },
+      "access_reachable_externally": {
+        "name": "Accesible desde el exterior"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Actualizar"
+      }
+    }
+  },
+  "issues": {
+    "usage_warning": {
+      "title": "{name} está casi lleno",
+      "description": "**{name}** usa el {usage} % (umbral {threshold} %). Libre: {free}."
+    },
+    "usage_critical": {
+      "title": "{name} está lleno (crítico)",
+      "description": "**{name}** usa el {usage} % (umbral crítico {threshold} %). Libre: {free}. Libera espacio o amplía la box."
+    },
+    "days_until_full": {
+      "title": "{name} se llenará pronto",
+      "description": "Al ritmo actual, **{name}** se llenará en unos {days} días (aviso a {threshold} días). Libre: {free}."
+    },
+    "snapshots_large": {
+      "title": "Los snapshots de {name} ocupan mucho espacio",
+      "description": "Los snapshots ocupan el {snapshots} % del espacio usado en **{name}** (umbral {threshold} %). Considera eliminar snapshots antiguos."
+    }
+  }
+}

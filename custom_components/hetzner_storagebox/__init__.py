@@ -10,7 +10,7 @@ from .api import HetznerStorageBoxApi
 from .const import CONF_API_TOKEN
 from .coordinator import HetznerStorageBoxConfigEntry, StorageBoxCoordinator
 
-PLATFORMS = [Platform.BINARY_SENSOR, Platform.SENSOR]
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SENSOR]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: HetznerStorageBoxConfigEntry) -> bool:

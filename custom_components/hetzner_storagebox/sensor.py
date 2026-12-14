@@ -20,6 +20,9 @@ from .coordinator import HetznerStorageBoxConfigEntry, StorageBox, StorageBoxCoo
 from .entity import StorageBoxEntity
 
 
+PARALLEL_UPDATES = 0
+
+
 @dataclass(frozen=True, kw_only=True)
 class StorageBoxSensorDescription(SensorEntityDescription):
     value_fn: Callable[[StorageBox], Any]
@@ -57,12 +60,32 @@ SENSORS: tuple[StorageBoxSensorDescription, ...] = (
     _size("growth_24h", lambda b: b.growth_24h),
     _size("growth_7d", lambda b: b.growth_7d),
     StorageBoxSensorDescription(
+        key="snapshot_percent",
+        translation_key="snapshot_percent",
+        native_unit_of_measurement=PERCENTAGE,
+        suggested_display_precision=1,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda b: b.snapshot_percent,
+    ),
+    StorageBoxSensorDescription(
+        key="full_date",
+        translation_key="full_date",
+        device_class=SensorDeviceClass.TIMESTAMP,
+        value_fn=lambda b: b.full_date,
+    ),
+    StorageBoxSensorDescription(
         key="days_until_full",
         translation_key="days_until_full",
         device_class=SensorDeviceClass.DURATION,
         native_unit_of_measurement=UnitOfTime.DAYS,
         suggested_display_precision=0,
         value_fn=lambda b: b.days_until_full,
+    ),
+    StorageBoxSensorDescription(
+        key="location",
+        translation_key="location",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda b: (b.raw.get("location") or {}).get("name"),
     ),
     StorageBoxSensorDescription(
         key="status",
@@ -117,7 +140,19 @@ class StorageBoxSensor(StorageBoxEntity, SensorEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
         box = self.box
-        if box is None or self.entity_description.key != "used":
+        if box is None:
+            return None
+        if self.entity_description.key == "location":
+            location = box.raw.get("location") or {}
+            return {
+                "description": location.get("description"),
+                "country": location.get("country"),
+                "city": location.get("city"),
+                "latitude": location.get("latitude"),
+                "longitude": location.get("longitude"),
+                "network_zone": location.get("network_zone"),
+            }
+        if self.entity_description.key != "used":
             return None
         location = box.raw.get("location") or {}
         box_type = box.raw.get("storage_box_type") or {}

@@ -31,10 +31,16 @@
         "title": "Settings",
         "data": {
           "threshold": "Warning threshold",
-          "notify": "Show persistent notification when the threshold is reached",
-          "scan_interval": "Update interval"
+          "notify": "Create Repairs issues for alerts",
+          "scan_interval": "Update interval",
+          "critical_threshold": "Critical threshold",
+          "days_warning": "Warn when fewer days until full (0 = off)",
+          "snapshot_threshold": "Warn when snapshots take more than this share of used space (0 = off)"
         }
       }
+    },
+    "error": {
+      "critical_below_warning": "The critical threshold must be higher than the warning threshold."
     }
   },
   "entity": {
@@ -73,12 +79,68 @@
           "initializing": "Initializing",
           "locked": "Locked"
         }
+      },
+      "snapshot_percent": {
+        "name": "Snapshot share"
+      },
+      "full_date": {
+        "name": "Expected full date"
+      },
+      "location": {
+        "name": "Location"
       }
     },
     "binary_sensor": {
       "near_full": {
-        "name": "Almost full"
+        "name": "Usage warning"
+      },
+      "critically_full": {
+        "name": "Usage critical"
+      },
+      "fills_soon": {
+        "name": "Forecast: full soon"
+      },
+      "snapshots_large": {
+        "name": "Snapshot share high"
+      },
+      "access_ssh_enabled": {
+        "name": "SSH"
+      },
+      "access_webdav_enabled": {
+        "name": "WebDAV"
+      },
+      "access_samba_enabled": {
+        "name": "Samba"
+      },
+      "access_zfs_enabled": {
+        "name": "ZFS"
+      },
+      "access_reachable_externally": {
+        "name": "Reachable externally"
       }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh"
+      }
+    }
+  },
+  "issues": {
+    "usage_warning": {
+      "title": "{name} is almost full",
+      "description": "**{name}** uses {usage}% (threshold {threshold}%). Free: {free}."
+    },
+    "usage_critical": {
+      "title": "{name} is critically full",
+      "description": "**{name}** uses {usage}% (critical threshold {threshold}%). Free: {free}. Free up space or upgrade the box."
+    },
+    "days_until_full": {
+      "title": "{name} will be full soon",
+      "description": "At the current growth rate **{name}** will be full in about {days} days (warning at {threshold} days). Free: {free}."
+    },
+    "snapshots_large": {
+      "title": "Snapshots on {name} take a lot of space",
+      "description": "Snapshots take {snapshots}% of the used space on **{name}** (threshold {threshold}%). Consider removing old snapshots."
     }
   }
 }

@@ -23,11 +23,17 @@ from homeassistant.helpers.selector import (
 from .api import HetznerApiError, HetznerAuthError, HetznerStorageBoxApi
 from .const import (
     CONF_API_TOKEN,
+    CONF_CRITICAL_THRESHOLD,
+    CONF_DAYS_WARNING,
     CONF_NOTIFY,
     CONF_SCAN_INTERVAL,
+    CONF_SNAPSHOT_THRESHOLD,
     CONF_THRESHOLD,
+    DEFAULT_CRITICAL_THRESHOLD,
+    DEFAULT_DAYS_WARNING,
     DEFAULT_NOTIFY,
     DEFAULT_SCAN_INTERVAL,
+    DEFAULT_SNAPSHOT_THRESHOLD,
     DEFAULT_THRESHOLD,
     DOMAIN,
 )
@@ -90,17 +96,39 @@ class HetznerStorageBoxConfigFlow(ConfigFlow, domain=DOMAIN):
 
 class HetznerStorageBoxOptionsFlow(OptionsFlow):
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
         if user_input is not None:
-            return self.async_create_entry(data=user_input)
-        opts = self.config_entry.options
+            if user_input[CONF_CRITICAL_THRESHOLD] <= user_input[CONF_THRESHOLD]:
+                errors["base"] = "critical_below_warning"
+            else:
+                return self.async_create_entry(data=user_input)
+        opts = user_input or self.config_entry.options
+
+        def percent(min_: int = 50) -> NumberSelector:
+            return NumberSelector(
+                NumberSelectorConfig(min=min_, max=100, step=1, unit_of_measurement="%",
+                                     mode=NumberSelectorMode.SLIDER)
+            )
+
         schema = vol.Schema(
             {
                 vol.Required(
                     CONF_THRESHOLD, default=opts.get(CONF_THRESHOLD, DEFAULT_THRESHOLD)
+                ): percent(),
+                vol.Required(
+                    CONF_CRITICAL_THRESHOLD,
+                    default=opts.get(CONF_CRITICAL_THRESHOLD, DEFAULT_CRITICAL_THRESHOLD),
+                ): percent(),
+                vol.Required(
+                    CONF_DAYS_WARNING, default=opts.get(CONF_DAYS_WARNING, DEFAULT_DAYS_WARNING)
                 ): NumberSelector(
-                    NumberSelectorConfig(min=50, max=100, step=1, unit_of_measurement="%",
-                                         mode=NumberSelectorMode.SLIDER)
+                    NumberSelectorConfig(min=0, max=365, step=1, unit_of_measurement="d",
+                                         mode=NumberSelectorMode.BOX)
                 ),
+                vol.Required(
+                    CONF_SNAPSHOT_THRESHOLD,
+                    default=opts.get(CONF_SNAPSHOT_THRESHOLD, DEFAULT_SNAPSHOT_THRESHOLD),
+                ): percent(0),
                 vol.Required(
                     CONF_NOTIFY, default=opts.get(CONF_NOTIFY, DEFAULT_NOTIFY)
                 ): BooleanSelector(),
@@ -112,4 +140,4 @@ class HetznerStorageBoxOptionsFlow(OptionsFlow):
                 ),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema)
+        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)
